@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Navigation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding-top: 80px;
+        }
+
+        /* Fixed Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            padding: 20px 50px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        /* Scrolled - color and font changes */
+        nav.scrolled {
+            background: #2c3e50;
+            padding: 15px 50px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled .logo {
+            color: #fff;
+            font-size: 22px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-menu li a {
+            color: #333;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* Scrolled - font and color change */
+        nav.scrolled .nav-menu li a {
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Hover - color change */
+        .nav-menu li a:hover {
+            color: #3498db;
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        nav.scrolled .nav-menu li a:hover {
+            color: #f39c12;
+            background: rgba(243, 156, 18, 0.2);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 50px;
+            min-height: 100vh;
+        }
+
+        section:nth-child(odd) {
+            background: #ecf0f1;
+        }
+
+        section:nth-child(even) {
+            background: #fff;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav, nav.scrolled {
+                padding: 15px 20px;
+            }
+
+            .nav-menu {
+                gap: 20px;
+            }
+
+            .nav-menu li a {
+                font-size: 14px;
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Menu -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">Logo</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Content Sections -->
+    <section id="home">
+        <h1>Home</h1>
+        <p>Scroll down to see navigation color and font changes.</p>
+    </section>
+
+    <section id="about">
+        <h1>About</h1>
+        <p>Navigation menu is fixed and visible on all pages.</p>
+    </section>
+
+    <section id="services">
+        <h1>Services</h1>
+        <p>Hover over menu items to see color changes.</p>
+    </section>
+
+    <section id="contact">
+        <h1>Contact</h1>
+        <p>Interactive navigation with scroll and hover effects.</p>
+    </section>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
